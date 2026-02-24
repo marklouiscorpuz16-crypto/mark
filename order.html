@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="orderForm">
+    <h2>Place Your Order</h2>
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="contact" placeholder="Contact Number" required>
+    <input type="text" id="address" placeholder="Complete Address" required>
+
+    <select id="product" required>
+        <option value="">Select Product</option>
+        <option value="burger">Cheese Burger</option>
+        <option value="fries">French Fries</option>
+        <option value="pizza">Pepperoni Pizza</option>
+        <option value="chicken">Fried Chicken</option>
+        <option value="drink">Cold Drink</option>
+        <option value="icecream">Ice Cream</option>
+    </select>
+
+    <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+
+    <p>Payment Method:</p>
+    <input type="radio" name="payment" value="Cash on Delivery" required> Cash on Delivery<br>
+    <input type="radio" name="payment" value="GCash"> GCash<br>
+    <input type="radio" name="payment" value="Credit Card"> Credit Card<br>
+
+    <button type="submit">Submit Order</button>
+    <button type="button" id="backBtn" style="margin-top:10px;">Back to Home</button>
+</form>
+
+<script>
+    const prices = {
+        burger: 5.99,
+        fries: 2.99,
+        pizza: 8.99,
+        chicken: 6.99,
+        drink: 1.50,
+        icecream: 2.50
+    };
+
+    const form = document.getElementById('orderForm');
+    const backBtn = document.getElementById('backBtn');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const contact = document.getElementById('contact').value;
+        const address = document.getElementById('address').value;
+        const product = document.getElementById('product').value;
+        const quantity = parseInt(document.getElementById('quantity').value);
+        const payment = document.querySelector('input[name="payment"]:checked').value;
+
+        if (!product) {
+            alert("Please select a product!");
+            return;
+        }
+
+        const total = (prices[product] * quantity).toFixed(2);
+
+        // Show receipt
+        alert(
+            `===== ORDER RECEIPT =====\n` +
+            `Name: ${name}\n` +
+            `Contact: ${contact}\n` +
+            `Address: ${address}\n` +
+            `Product: ${product}\n` +
+            `Quantity: ${quantity}\n` +
+            `Payment Method: ${payment}\n` +
+            `Total Amount: $${total}\n\n` +
+            `Thank you for your order!`
+        );
+
+        form.reset();
+    });
+
+    // Back button event
+    backBtn.addEventListener('click', function() {
+        window.location.href = "home.html"; // Redirect to home page
+    });
+</script>
+</body>
+</html>
